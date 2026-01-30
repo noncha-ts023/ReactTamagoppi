@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&family=Press+Start+2P&display=swap');
+
+:root {
+  /* Fonts */
+  --font-main: 'Zen Maru Gothic', sans-serif;
+  --font-pixel: 'Press Start 2P', cursive;
+
+  /* Colors (Pastel & Soft) */
+  --color-bg-dark: #2A2640;
+  /* Soft dark purple instead of stark slate */
+  --color-bg-card: rgba(255, 255, 255, 0.15);
+  --color-text-main: #FDF4F5;
+  --color-text-muted: #B8B0C5;
+
+  --color-primary: #FF9EAA;
+  /* Soft Pink */
+  --color-secondary: #FFD0D0;
+  /* Pale Pink */
+  --color-accent: #A5F1E9;
+  /* Mint */
+  --color-success: #7DCEA0;
+  /* Soft Green */
+  --color-warning: #F5B041;
+  /* Soft Orange */
+  --color-danger: #EC7063;
+  /* Soft Red */
+
+  /* UI Elements */
+  --glass-border: 2px solid rgba(255, 255, 255, 0.3);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+  --backdrop-blur: blur(16px);
+  --border-radius-lg: 32px;
+  --border-radius-md: 20px;
+  --border-radius-sm: 12px;
+
+  --pixel-art-scale: 4;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  /* Prevent scrolling for app-like feel */
+  background: radial-gradient(circle at 50% 10%, #1e293b 0%, #0f172a 100%);
+}
+
+button {
+  font-family: var(--font-main);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}

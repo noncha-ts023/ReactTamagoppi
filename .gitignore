@@ -1,0 +1,170 @@
+# =====================================================
+# Node.js / npm / yarn
+# =====================================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Optional npm cache directory
+.npm
+
+# yarn v2+ (berry)
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
+# =====================================================
+# ビルド成果物 (Build Output)
+# =====================================================
+dist/
+build/
+out/
+.next/
+.nuxt/
+.output/
+*.tsbuildinfo
+
+# =====================================================
+# 環境変数・シークレット (Environment & Secrets)
+# 【重要】絶対にコミットしないこと！
+# =====================================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+*.pem
+secrets/
+credentials/
+
+# =====================================================
+# IDE・エディタ設定 (IDE / Editor)
+# =====================================================
+# VSCode (ただしワークスペース推奨設定は許可する場合もある)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# JetBrains (IntelliJ, WebStorm, etc.)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Vim / Neovim
+*.swp
+*.swo
+*~
+.netrwhist
+
+# Emacs
+*~
+\#*\#
+.dir-locals.el
+
+# =====================================================
+# OS固有ファイル (OS-Specific)
+# =====================================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+
+# =====================================================
+# テスト・カバレッジ (Testing & Coverage)
+# =====================================================
+coverage/
+.nyc_output/
+*.lcov
+.coverage
+htmlcov/
+junit*.xml
+test-results/
+
+# =====================================================
+# キャッシュ (Cache)
+# =====================================================
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+*.cache
+.turbo/
+
+# =====================================================
+# ログ・デバッグ (Logs & Debug)
+# =====================================================
+logs/
+*.log
+lerna-debug.log*
+
+# =====================================================
+# パッケージ管理 (Package Managers)
+# =====================================================
+# shrinkwrap (use package-lock.json instead)
+npm-shrinkwrap.json
+
+# =====================================================
+# Electron (デスクトップアプリ開発時)
+# =====================================================
+.electron/
+*.dmg
+*.app
+*.exe
+*.msi
+
+# =====================================================
+# Python (バックエンドにPythonを使う場合)
+# =====================================================
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+venv/
+.venv/
+ENV/
+env/
+*.egg-info/
+
+# =====================================================
+# その他 (Miscellaneous)
+# =====================================================
+*.local
+.terraform/
+*.tfstate*
+.serverless/
+
+# =====================================================
+# アセット生成・一時ファイル (Asset Generation & Temp)
+# =====================================================
+# 画像生成時のバックアップ
+src/assets/sprites/backup/
+**/backup/
+
+# その他一時ファイル
+*.tmp
+*.temp

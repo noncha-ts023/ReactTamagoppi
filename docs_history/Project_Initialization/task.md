@@ -1,0 +1,37 @@
+# Task List: Project Initialization
+
+- [x] Initialize Project Structure
+    - [ ] Create `task.md` (This file)
+    - [ ] Create `implementation_plan.md`
+    - [x] Create Directory Structure
+        - [x] `.antigravity/skills/`
+        - [x] `templates/`
+        - [x] `docs/domain/`
+        - [x] `docs/specs/features/`
+        - [x] `logs/`
+        - [x] `src/`
+    - [x] Create Core Documentation
+        - [x] `GEMINI.md`
+        - [x] `README.md`
+    - [x] Create Templates
+        - [x] `templates/task_definition.md`
+        - [x] `templates/project_init_spec.md`
+        - [x] `templates/feature_spec_template.md`
+    - [x] Create Architecture & Specs
+        - [x] `docs/specs/master_spec.md`
+        - [x] `docs/specs/features/_index.md`
+        - [x] `docs/architecture.md`
+        - [x] `docs/commit-rules.md`
+        - [x] `docs/domain/_index.md`
+    - [x] Create Logging
+        - [x] `logs/template_log.md`
+    - [x] Create Skills
+        - [x] `.antigravity/skills/tdd-architect-scribe/SKILL.md`
+        - [x] `.antigravity/skills/markdown-reader/SKILL.md`
+        - [x] `.antigravity/skills/markdown-reader/scripts/reader.py`
+        - [x] `.antigravity/skills/npm-security-check/SKILL.md`
+        - [x] `.antigravity/skills/npm-security-check/scripts/check.sh`
+    - [x] Create Configuration
+        - [x] `.gitignore`
+    - [x] Verification
+        - [x] Verify directory structure with `ls -R`
