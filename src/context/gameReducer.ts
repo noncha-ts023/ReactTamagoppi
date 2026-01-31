@@ -1,6 +1,7 @@
 import type { GameState, ActionDef } from '../types';
 import { calculateTick, calculateAction, calculateInteraction, removePinFeather, INITIAL_GAME_STATE } from '../utils/gameLogic';
 import { CHARACTER_DATA } from '../data/CharacterData';
+import { ITEM_DATA } from '../data/ItemData';
 
 export type GameAction =
     | { type: 'TICK'; payload: number } // minutes
@@ -16,7 +17,10 @@ export type GameAction =
     | { type: 'OPEN_ALBUM' }
     | { type: 'BACK_TO_TITLE' }
     | { type: 'INTERACT'; payload: import('../types').KakikakiPart }
-    | { type: 'REMOVE_PIN_FEATHER'; payload: string };
+    | { type: 'REMOVE_PIN_FEATHER'; payload: string }
+    | { type: 'BUY_ITEM'; payload: string } // itemId
+    | { type: 'EQUIP_ITEM'; payload: string } // itemId
+    | { type: 'RETURN_FROM_SHOP' };
 
 export const gameReducer = (state: GameState, action: GameAction): GameState => {
     switch (action.type) {
@@ -108,6 +112,40 @@ export const gameReducer = (state: GameState, action: GameAction): GameState => 
             return calculateInteraction(state, action.payload).state;
         case 'REMOVE_PIN_FEATHER':
             return removePinFeather(state, action.payload);
+        case 'BUY_ITEM': {
+            const item = ITEM_DATA[action.payload];
+            if (!item) return state;
+            if (state.coins < item.price) return state;
+            if (state.inventory?.includes(item.id)) return state; // Already owned
+
+            return {
+                ...state,
+                coins: state.coins - item.price,
+                inventory: [...(state.inventory || []), item.id]
+            };
+        }
+        case 'EQUIP_ITEM': {
+            const item = ITEM_DATA[action.payload];
+            if (!item) return state;
+            if (!state.inventory?.includes(item.id)) return state; // Must own it
+
+            const nextRoom = { ...(state.currentRoom || { wallpaper: 'wallpaper_default', floor: 'floor_default', furniture: null }) };
+
+            if (item.type === 'wallpaper') nextRoom.wallpaper = item.id;
+            if (item.type === 'floor') nextRoom.floor = item.id;
+            if (item.type === 'furniture') nextRoom.furniture = item.id;
+
+            return {
+                ...state,
+                currentRoom: nextRoom
+            };
+        }
+        case 'RETURN_FROM_SHOP':
+            // If character exists, go back to playing. Else title.
+            return {
+                ...state,
+                scene: state.currentCharacter ? 'playing' : 'title'
+            };
         default:
             return state;
     }

@@ -15,6 +15,12 @@ export const INITIAL_GAME_STATE: GameState = {
     poops: [],
     pinFeathers: [],
     unlockedCharacterIds: [],
+    inventory: ['wallpaper_default', 'floor_default'],
+    currentRoom: {
+        wallpaper: 'wallpaper_default',
+        floor: 'floor_default',
+        furniture: null
+    },
     lastTick: Date.now()
 };
 
@@ -84,8 +90,8 @@ export const calculateTick = (state: GameState, minutes: number): GameState => {
             ...pinFeathers,
             {
                 id: `pin-${Date.now()}`,
-                x: Math.random() * 60 + 20, // 20-80% width (Head area roughly)
-                y: Math.random() * 20 + 5   // 5-25% height (Top area)
+                x: Math.random() * 40 + 30, // 30-70% width (More centered)
+                y: Math.random() * 20 + 15  // 15-35% height (Lowered to avoid floating)
             }
         ];
     }

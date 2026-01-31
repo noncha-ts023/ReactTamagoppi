@@ -2,7 +2,7 @@ import React from 'react';
 import { GameProvider, useGame } from './context/GameContext';
 import { Layout } from './components/Layout/Layout';
 import { TitleScene } from './components/Scenes/TitleScene';
-import { EggShopScene } from './components/Scenes/EggShopScene';
+import { ShopScene } from './components/Scenes/ShopScene';
 import { HatchingScene } from './components/Scenes/HatchingScene';
 import { PlayingScene } from './components/Scenes/PlayingScene';
 import { GameOverScene } from './components/Scenes/GameOverScene';
@@ -23,7 +23,7 @@ const GameContainer: React.FC = () => {
       case 'title':
         return <TitleScene />;
       case 'egg':
-        return <EggShopScene />;
+        return <ShopScene />;
       case 'hatching':
         return <HatchingScene />;
       case 'playing':

@@ -5,6 +5,8 @@ import type { ActionDef } from '../../types';
 import styles from './PlayingScene.module.css';
 import { MiniGameModal } from '../MiniGame';
 import { KakikakiOverlay } from '../Interaction/KakikakiOverlay';
+import { DecorationModal } from '../Decoration/DecorationModal';
+import { ITEM_DATA } from '../../data/ItemData';
 import type { KakikakiPart } from '../../types';
 
 // Import character images - 全16体のキャラクター画像
@@ -77,6 +79,7 @@ export const PlayingScene: React.FC = () => {
     const { status, currentCharacter } = state;
     const [cooldowns, setCooldowns] = useState<Record<string, number>>({});
     const [isMiniGameOpen, setIsMiniGameOpen] = useState(false);
+    const [isDecorationOpen, setIsDecorationOpen] = useState(false);
 
     useEffect(() => {
         const timer = setInterval(() => {
@@ -140,18 +143,35 @@ export const PlayingScene: React.FC = () => {
     };
 
     return (
-        <div className={styles.container}>
+        <div
+            className={styles.container}
+            style={{
+                background: state.currentRoom?.wallpaper
+                    ? ITEM_DATA[state.currentRoom.wallpaper]?.assetUrl
+                    : undefined
+            }}
+        >
             <div className={styles.characterSection}>
-                <img
-                    src={CHAR_IMAGES[currentCharacter.id]}
-                    alt={currentCharacter.name}
-                    className={`${styles.characterImage} ${state.isEvolving ? styles.evolving : ''}`}
-                />
-                {state.isEvolving && (
-                    <div className={styles.evolutionOverlay}>
-                        <div className={styles.evolutionText}>進化中...！</div>
-                    </div>
-                )}
+                <div className={styles.characterWrapper}>
+                    <img
+                        src={CHAR_IMAGES[currentCharacter.id]}
+                        alt={currentCharacter.name}
+                        className={`${styles.characterImage} ${state.isEvolving ? styles.evolving : ''}`}
+                    />
+                    {state.isEvolving && (
+                        <div className={styles.evolutionOverlay}>
+                            <div className={styles.evolutionText}>進化中...！</div>
+                        </div>
+                    )}
+                    <KakikakiOverlay
+                        pinFeathers={state.pinFeathers || []}
+                        onInteract={handleInteract}
+                        onRemovePinFeather={handleRemovePinFeather}
+                        reaction={null} // We could pass result if we tracked it, but for now local feedback is enough
+                    />
+                </div>
+
+                {/* Poops kept outside wrapper to stay on screen coordinates */}
                 {state.poops?.map(poop => (
                     <img
                         key={poop.id}
@@ -161,16 +181,38 @@ export const PlayingScene: React.FC = () => {
                         style={{ left: `${poop.x}%`, top: `${poop.y}%` }}
                     />
                 ))}
-
-                <KakikakiOverlay
-                    pinFeathers={state.pinFeathers || []}
-                    onInteract={handleInteract}
-                    onRemovePinFeather={handleRemovePinFeather}
-                    reaction={null} // We could pass result if we tracked it, but for now local feedback is enough
-                />
             </div>
 
-            <div className={styles.statusSection}>
+            <div
+                className={styles.statusSection}
+                style={{
+                    borderTopColor: state.currentRoom?.floor
+                        ? ITEM_DATA[state.currentRoom.floor]?.assetUrl // If using color as border
+                        : undefined
+                    // Note: Floor usually implies the bottom area of the character section or the background of status section?
+                    // Spec said "floor design". Let's apply it as background-color or border of statusSection if mobile, 
+                    // or maybe bottom part of characterSection.
+                    // Let's apply to statusSection background for now if it's a color/pattern.
+                }}
+            >
+                {/* Coin Display */}
+                <div style={{
+                    position: 'absolute',
+                    top: '1rem',
+                    right: '1rem',
+                    background: 'rgba(255,255,255,0.2)',
+                    padding: '0.5rem 1rem',
+                    borderRadius: '99px',
+                    fontWeight: 'bold',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    boxShadow: '0 2px 5px rgba(0,0,0,0.1)'
+                }}>
+                    <span>💰</span>
+                    <span>{state.coins}</span>
+                </div>
+
                 <h2 style={{ textAlign: 'center' }}>{currentCharacter.name}</h2>
 
                 <StatusBar label="げんき" value={status.hp} color="var(--color-danger)" />
@@ -206,6 +248,14 @@ export const PlayingScene: React.FC = () => {
                 </button>
 
                 <button
+                    className={styles.miniGameButton}
+                    style={{ marginTop: '0.5rem', background: 'var(--color-accent)', color: '#333' }}
+                    onClick={() => setIsDecorationOpen(true)}
+                >
+                    🎨 もようがえ
+                </button>
+
+                <button
                     className={styles.resetButton}
                     onClick={() => {
                         if (window.confirm('本当に最初からやり直しますか？\n（現在のデータは全て削除されます）')) {
@@ -222,6 +272,13 @@ export const PlayingScene: React.FC = () => {
                     isOpen={isMiniGameOpen}
                     onClose={() => setIsMiniGameOpen(false)}
                     onComplete={handleMiniGameComplete}
+                />
+            )}
+
+            {isDecorationOpen && (
+                <DecorationModal
+                    isOpen={isDecorationOpen}
+                    onClose={() => setIsDecorationOpen(false)}
                 />
             )}
         </div>

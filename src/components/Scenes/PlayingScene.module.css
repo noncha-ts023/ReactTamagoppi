@@ -28,26 +28,31 @@
         height: 100%;
         background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
         flex: 2;
-        /* Take more space on PC */
     }
 }
 
-.characterImage {
-    image-rendering: pixelated;
+/* Wrapper for Character + Overlay */
+.characterWrapper {
+    position: relative;
     width: 60%;
-    /* Relatve sizing */
     max-width: 300px;
-    height: auto;
     aspect-ratio: 1/1;
     animation: bounce 2s infinite ease-in-out;
 }
 
 @media (min-width: 768px) {
-    .characterImage {
+    .characterWrapper {
         width: 40%;
-        /* Larger on PC relative to container */
         max-width: 500px;
     }
+}
+
+.characterImage {
+    image-rendering: pixelated;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Animation moved to wrapper */
 }
 
 @keyframes bounce {
@@ -55,10 +60,6 @@
     0%,
     100% {
         transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-10px);
     }
 
     50% {
@@ -107,7 +108,6 @@
         background: rgba(255, 255, 255, 0.1);
         backdrop-filter: blur(30px);
         max-width: 500px;
-        /* Limit width */
         border-top: none;
         box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
     }
@@ -201,28 +201,6 @@
     filter: brightness(1.5) drop-shadow(0 0 20px yellow);
 }
 
-@keyframes evolveShake {
-    0% {
-        transform: scale(1) rotate(0deg);
-    }
-
-    25% {
-        transform: scale(1.1) rotate(5deg);
-    }
-
-    50% {
-        transform: scale(1) rotate(0deg);
-    }
-
-    75% {
-        transform: scale(1.1) rotate(-5deg);
-    }
-
-    100% {
-        transform: scale(1) rotate(0deg);
-    }
-}
-
 .evolutionOverlay {
     position: absolute;
     inset: 0;
@@ -255,4 +233,55 @@
         transform: scale(1.1);
         opacity: 1;
     }
+}
+
+@keyframes evolveShake {
+    0% {
+        transform: scale(1) rotate(0deg);
+    }
+
+    25% {
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    50% {
+        transform: scale(1) rotate(0deg);
+    }
+
+    75% {
+        transform: scale(1.1) rotate(-5deg);
+    }
+
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.miniGameButton,
+.resetButton {
+    width: 100%;
+    padding: 1rem;
+    margin-top: 1rem;
+    background: rgba(0, 0, 0, 0.3);
+    border: var(--glass-border);
+    border-radius: var(--border-radius-md);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.miniGameButton:hover,
+.resetButton:hover {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.resetButton {
+    margin-top: 2rem;
+    background: rgba(255, 100, 100, 0.2);
+    border-color: rgba(255, 100, 100, 0.3);
+}
+
+.resetButton:hover {
+    background: rgba(255, 100, 100, 0.3);
 }

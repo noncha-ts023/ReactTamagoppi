@@ -1,0 +1,229 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    padding: 1rem;
+    align-items: center;
+}
+
+.header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.shopTitle {
+    font-family: var(--font-main);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-warning);
+    margin: 0;
+}
+
+.coinDisplay {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 99px;
+    font-weight: bold;
+    color: white;
+}
+
+.backButton {
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+}
+
+.tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 0.5rem;
+    border-radius: 99px;
+}
+
+.tabButton {
+    padding: 0.5rem 2rem;
+    background: transparent;
+    border: none;
+    color: var(--color-text-muted);
+    font-weight: 700;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.activeTab {
+    background: var(--color-accent);
+    color: var(--color-bg-dark);
+    box-shadow: 0 4px 10px rgba(165, 241, 233, 0.3);
+}
+
+.content {
+    flex: 1;
+    width: 100%;
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+}
+
+.eggSection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+}
+
+.eggContainer {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: float 3s ease-in-out infinite;
+}
+
+.eggEmoji {
+    font-size: 5rem;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.info {
+    background: var(--color-bg-card);
+    padding: 1rem 2rem;
+    border-radius: var(--border-radius-md);
+    border: var(--glass-border);
+}
+
+.price {
+    font-family: var(--font-pixel);
+    font-size: 2rem;
+    color: var(--color-text-main);
+}
+
+.coinLabel {
+    margin-left: 0.5rem;
+    color: var(--color-warning);
+    font-weight: bold;
+}
+
+.buyButton {
+    padding: 1rem 3rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: white;
+    background: var(--color-success);
+    border-radius: var(--border-radius-lg);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #2E7D32;
+    transition: transform 0.1s;
+}
+
+.buyButton:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+.buyButton:disabled {
+    background: #555;
+    box-shadow: none;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Interior Item Grid */
+.itemGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+    width: 100%;
+    max-width: 800px;
+    padding-bottom: 2rem;
+}
+
+.itemCard {
+    background: var(--color-bg-card);
+    border: var(--glass-border);
+    border-radius: var(--border-radius-md);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: transform 0.2s;
+}
+
+.itemCard:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.itemName {
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.itemType {
+    font-size: 0.8rem;
+    color: var(--color-text-sub);
+    background: rgba(0, 0, 0, 0.2);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    align-self: start;
+}
+
+.itemDesc {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    flex: 1;
+}
+
+.itemPrice {
+    font-weight: bold;
+    color: var(--color-warning);
+    margin-top: auto;
+}
+
+.buyItemButton {
+    background: var(--color-primary);
+    color: white;
+    border: none;
+    padding: 0.5rem;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.buyItemButton:disabled {
+    background: #555;
+    cursor: not-allowed;
+}
+
+.emptyMessage {
+    color: var(--color-text-sub);
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 2rem;
+}

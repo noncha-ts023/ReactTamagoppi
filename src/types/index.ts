@@ -59,6 +59,23 @@ export interface Poop {
     y: number;
 }
 
+export type ItemType = 'wallpaper' | 'floor' | 'furniture';
+
+export interface Item {
+    id: string;
+    name: string;
+    type: ItemType;
+    price: number;
+    assetUrl: string; // CSS background or Image URL
+    description: string;
+}
+
+export interface RoomState {
+    wallpaper: string; // ID (default: 'wallpaper_default')
+    floor: string;     // ID (default: 'floor_default')
+    furniture: string | null; // ID or null
+}
+
 
 export type KakikakiPart = 'head' | 'body' | 'bottom';
 
@@ -78,6 +95,8 @@ export interface GameState {
     poops: Poop[];
     pinFeathers: PinFeather[]; // Active pin feathers on head
     unlockedCharacterIds: string[];
+    inventory: string[]; // List of owned item IDs
+    currentRoom: RoomState;
     lastTick: number; // timestamp
 }
 
