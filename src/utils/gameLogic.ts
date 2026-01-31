@@ -13,6 +13,7 @@ export const INITIAL_GAME_STATE: GameState = {
         age: 0
     },
     poops: [],
+    pinFeathers: [],
     unlockedCharacterIds: [],
     lastTick: Date.now()
 };
@@ -71,6 +72,24 @@ export const calculateTick = (state: GameState, minutes: number): GameState => {
         ];
     }
 
+    // 0.5. Pin Feather Generation (10% chance per tick if less than 3, only for Child/Adult)
+    // Only if character exists and is not baby (assuming Baby doesn't molt or simple logic for now)
+    // Let's allow for everyone for simplicity or check stage if available.
+    let { pinFeathers } = state;
+    // Initialize if undefined (migration safety)
+    if (!pinFeathers) pinFeathers = [];
+
+    if (pinFeathers.length < 3 && Math.random() < 0.1) {
+        pinFeathers = [
+            ...pinFeathers,
+            {
+                id: `pin-${Date.now()}`,
+                x: Math.random() * 60 + 20, // 20-80% width (Head area roughly)
+                y: Math.random() * 20 + 5   // 5-25% height (Top area)
+            }
+        ];
+    }
+
     // 1. Decrease Parameters
     const hungerDecay = minutes * 1.0 * traits.hungerDecayMultiplier;
     const happinessDecay = minutes * 0.5 * traits.happinessDecayMultiplier;
@@ -125,7 +144,8 @@ export const calculateTick = (state: GameState, minutes: number): GameState => {
             cleanliness,
             age
         },
-        poops
+        poops,
+        pinFeathers
     };
 };
 
@@ -168,5 +188,57 @@ export const calculateAction = (state: GameState, action: ActionDef): GameState 
             age
         },
         poops
+    };
+};
+
+export const calculateInteraction = (state: GameState, part: import('../types').KakikakiPart): { state: GameState, reaction: 'happy' | 'angry' | 'normal' } => {
+    if (!state.currentCharacter || state.scene === 'gameover') return { state, reaction: 'normal' };
+
+    let { happiness } = state.status;
+    let reaction: 'happy' | 'angry' | 'normal' = 'normal';
+
+    switch (part) {
+        case 'head':
+            // Happiness UP
+            happiness = Math.min(100, happiness + 5);
+            reaction = 'happy';
+            break;
+        case 'body':
+            // Back/Body -> Angry or stressed
+            reaction = 'angry';
+            break;
+        case 'bottom':
+            // Beak/Feet -> Playful or Normal
+            happiness = Math.min(100, happiness + 1);
+            reaction = 'normal';
+            break;
+    }
+
+    return {
+        state: {
+            ...state,
+            status: {
+                ...state.status,
+                happiness
+            }
+        },
+        reaction
+    };
+};
+
+export const removePinFeather = (state: GameState, featherId: string): GameState => {
+    let { happiness } = state.status;
+    // Huge bonus for pin feather
+    happiness = Math.min(100, happiness + 15);
+
+    const pinFeathers = (state.pinFeathers || []).filter(p => p.id !== featherId);
+
+    return {
+        ...state,
+        status: {
+            ...state.status,
+            happiness
+        },
+        pinFeathers
     };
 };

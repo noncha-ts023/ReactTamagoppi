@@ -4,6 +4,8 @@ import { ACTIONS } from '../../data/CharacterData';
 import type { ActionDef } from '../../types';
 import styles from './PlayingScene.module.css';
 import { MiniGameModal } from '../MiniGame';
+import { KakikakiOverlay } from '../Interaction/KakikakiOverlay';
+import type { KakikakiPart } from '../../types';
 
 // Import character images - 全16体のキャラクター画像
 import pippiImg from '../../assets/sprites/pippi.png';
@@ -129,6 +131,14 @@ export const PlayingScene: React.FC = () => {
         dispatch({ type: 'MINIGAME_COMPLETE', payload: result });
     };
 
+    const handleInteract = (part: KakikakiPart) => {
+        dispatch({ type: 'INTERACT', payload: part });
+    };
+
+    const handleRemovePinFeather = (id: string) => {
+        dispatch({ type: 'REMOVE_PIN_FEATHER', payload: id });
+    };
+
     return (
         <div className={styles.container}>
             <div className={styles.characterSection}>
@@ -151,6 +161,13 @@ export const PlayingScene: React.FC = () => {
                         style={{ left: `${poop.x}%`, top: `${poop.y}%` }}
                     />
                 ))}
+
+                <KakikakiOverlay
+                    pinFeathers={state.pinFeathers || []}
+                    onInteract={handleInteract}
+                    onRemovePinFeather={handleRemovePinFeather}
+                    reaction={null} // We could pass result if we tracked it, but for now local feedback is enough
+                />
             </div>
 
             <div className={styles.statusSection}>

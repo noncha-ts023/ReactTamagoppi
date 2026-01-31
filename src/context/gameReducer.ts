@@ -1,5 +1,5 @@
 import type { GameState, ActionDef } from '../types';
-import { calculateTick, calculateAction, INITIAL_GAME_STATE } from '../utils/gameLogic';
+import { calculateTick, calculateAction, calculateInteraction, removePinFeather, INITIAL_GAME_STATE } from '../utils/gameLogic';
 import { CHARACTER_DATA } from '../data/CharacterData';
 
 export type GameAction =
@@ -13,7 +13,10 @@ export type GameAction =
     | { type: 'EVOLVE' } // Evolve action
     | { type: 'MINIGAME_COMPLETE'; payload: { coins: number; happiness: number } }
     | { type: 'OPEN_ALBUM' }
-    | { type: 'BACK_TO_TITLE' };
+    | { type: 'OPEN_ALBUM' }
+    | { type: 'BACK_TO_TITLE' }
+    | { type: 'INTERACT'; payload: import('../types').KakikakiPart }
+    | { type: 'REMOVE_PIN_FEATHER'; payload: string };
 
 export const gameReducer = (state: GameState, action: GameAction): GameState => {
     switch (action.type) {
@@ -101,6 +104,10 @@ export const gameReducer = (state: GameState, action: GameAction): GameState => 
             return { ...state, scene: 'album' };
         case 'BACK_TO_TITLE':
             return { ...state, scene: 'title' };
+        case 'INTERACT':
+            return calculateInteraction(state, action.payload).state;
+        case 'REMOVE_PIN_FEATHER':
+            return removePinFeather(state, action.payload);
         default:
             return state;
     }

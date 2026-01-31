@@ -59,6 +59,15 @@ export interface Poop {
     y: number;
 }
 
+
+export type KakikakiPart = 'head' | 'body' | 'bottom';
+
+export interface PinFeather {
+    id: string;
+    x: number; // relative X position percentage
+    y: number; // relative Y position percentage
+}
+
 export interface GameState {
     scene: Scene;
     coins: number;
@@ -67,6 +76,7 @@ export interface GameState {
     evolutionTargetId?: string; // ID of the character to evolve into
     status: GameStatus;
     poops: Poop[];
+    pinFeathers: PinFeather[]; // Active pin feathers on head
     unlockedCharacterIds: string[];
     lastTick: number; // timestamp
 }
